@@ -1,0 +1,28 @@
+meta {
+  name: 08 Login del segundo usuario (200)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "{{email2}}",
+    "contrasena": "Segura1234"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("token2", res.body.token);
+  }
+}
+
+assert {
+  res.status: eq 200
+}

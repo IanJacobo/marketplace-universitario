@@ -1,0 +1,33 @@
+meta {
+  name: 20 Reportar una publicación (201)
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/api/reportes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token2}}
+}
+
+body:json {
+  {
+    "publicacion_id": "{{pubId}}",
+    "motivo": "engano",
+    "detalle": "El precio no coincide con lo que dice la descripción."
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("el reporte queda abierto aunque la publicación esté vendida", function() {
+    expect(res.body.estado).to.equal("abierto");
+  });
+}

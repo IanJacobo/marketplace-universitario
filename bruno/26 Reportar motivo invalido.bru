@@ -1,0 +1,34 @@
+meta {
+  name: 26 Reportar con motivo inválido (400)
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{baseUrl}}/api/reportes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token2}}
+}
+
+body:json {
+  {
+    "publicacion_id": "{{pubId}}",
+    "motivo": "no-me-gusta"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("indica el campo motivo", function() {
+    expect(res.body.error.codigo).to.equal("datos_invalidos");
+    expect(res.body.error.detalles[0].campo).to.equal("motivo");
+    expect(res.body.error.detalles[0].problema).to.be.a("string");
+  });
+}

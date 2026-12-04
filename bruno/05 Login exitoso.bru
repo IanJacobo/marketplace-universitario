@@ -1,0 +1,34 @@
+meta {
+  name: 05 Login exitoso (200)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "{{email}}",
+    "contrasena": "Segura1234"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("token", res.body.token);
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("devuelve un token de sesión", function() {
+    expect(res.body.token).to.be.a("string");
+  });
+}

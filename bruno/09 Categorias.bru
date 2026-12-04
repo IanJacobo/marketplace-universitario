@@ -1,0 +1,21 @@
+meta {
+  name: 09 Lista de categorías (200)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/categorias
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("devuelve una lista no vacía", function() {
+    expect(res.body).to.be.an("array").that.is.not.empty;
+  });
+}

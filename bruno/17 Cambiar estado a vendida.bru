@@ -1,0 +1,32 @@
+meta {
+  name: 17 Marcar como vendida (200)
+  type: http
+  seq: 17
+}
+
+patch {
+  url: {{baseUrl}}/api/publicaciones/{{pubId}}/estado
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "estado": "vendida"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("queda vendida con fecha", function() {
+    expect(res.body.estado).to.equal("vendida");
+    expect(res.body.vendida_en).to.be.a("string");
+  });
+}

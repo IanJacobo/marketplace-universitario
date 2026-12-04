@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Variables de entorno
+.env
+.env.*
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Copia comprimida del proyecto (no se versiona)
+marketplace-api.zip

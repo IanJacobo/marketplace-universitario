@@ -1,0 +1,21 @@
+meta {
+  name: 28 Ruta inexistente (404)
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{baseUrl}}/api/no-existe
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+tests {
+  test("código de error ruta_no_encontrada", function() {
+    expect(res.body.error.codigo).to.equal("ruta_no_encontrada");
+  });
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 23 Catálogo con categoría inexistente (400)
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{baseUrl}}/api/publicaciones?categoria=no-existe
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("código de error categoria_invalida", function() {
+    expect(res.body.error.codigo).to.equal("categoria_invalida");
+  });
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 14 Catálogo con búsqueda y filtro (200)
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/publicaciones?q=stewart&categoria=libros-y-apuntes&orden=precio_asc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("encuentra el libro", function() {
+    expect(res.body.total).to.equal(1);
+  });
+}

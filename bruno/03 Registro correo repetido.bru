@@ -1,0 +1,28 @@
+meta {
+  name: 03 Registro correo repetido (409)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "{{email}}",
+    "contrasena": "Segura1234"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+tests {
+  test("código de error correo_registrado", function() {
+    expect(res.body.error.codigo).to.equal("correo_registrado");
+  });
+}

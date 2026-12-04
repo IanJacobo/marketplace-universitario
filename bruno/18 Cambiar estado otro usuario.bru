@@ -1,0 +1,31 @@
+meta {
+  name: 18 Cambiar estado siendo otro usuario (403)
+  type: http
+  seq: 18
+}
+
+patch {
+  url: {{baseUrl}}/api/publicaciones/{{pubId}}/estado
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token2}}
+}
+
+body:json {
+  {
+    "estado": "pausada"
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+tests {
+  test("código de error sin_permiso", function() {
+    expect(res.body.error.codigo).to.equal("sin_permiso");
+  });
+}

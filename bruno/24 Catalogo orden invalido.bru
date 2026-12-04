@@ -1,0 +1,25 @@
+meta {
+  name: 24 Catálogo con orden inválido (400)
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/api/publicaciones?orden=baratos
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("código de error orden_invalido", function() {
+    expect(res.body.error.codigo).to.equal("orden_invalido");
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: 06 Login con contraseña incorrecta (401)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "{{email}}",
+    "contrasena": "incorrecta"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("código de error credenciales_invalidas", function() {
+    expect(res.body.error.codigo).to.equal("credenciales_invalidas");
+  });
+}

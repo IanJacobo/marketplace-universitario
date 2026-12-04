@@ -1,0 +1,21 @@
+meta {
+  name: 27 Interfaz web (200)
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{baseUrl}}/
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("entrega el HTML del frontend", function() {
+    expect(res.headers["content-type"]).to.contain("text/html");
+  });
+}

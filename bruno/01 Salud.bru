@@ -1,0 +1,21 @@
+meta {
+  name: 01 Salud (200)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/salud
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("el servidor responde ok", function() {
+    expect(res.body.estado).to.equal("ok");
+  });
+}

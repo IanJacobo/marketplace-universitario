@@ -1,0 +1,31 @@
+meta {
+  name: 19 Cambiar a un estado inválido (400)
+  type: http
+  seq: 19
+}
+
+patch {
+  url: {{baseUrl}}/api/publicaciones/{{pubId}}/estado
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "estado": "oculta"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("código de error estado_invalido", function() {
+    expect(res.body.error.codigo).to.equal("estado_invalido");
+  });
+}

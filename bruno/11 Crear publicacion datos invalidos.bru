@@ -1,0 +1,39 @@
+meta {
+  name: 11 Crear publicación con datos inválidos (400)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/publicaciones
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "titulo": "Lib",
+    "precio": -50,
+    "categoria_id": 99,
+    "fotos": []
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("lista los campos con problemas", function() {
+    expect(res.body.error.codigo).to.equal("datos_invalidos");
+    expect(res.body.error.detalles.length).to.be.above(1);
+    res.body.error.detalles.forEach(function(d) {
+      expect(d.campo).to.be.a("string");
+      expect(d.problema).to.be.a("string");
+    });
+  });
+}

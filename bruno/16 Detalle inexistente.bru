@@ -1,0 +1,25 @@
+meta {
+  name: 16 Detalle de publicación inexistente (404)
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/publicaciones/no-existe
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+tests {
+  test("código de error publicacion_no_encontrada", function() {
+    expect(res.body.error.codigo).to.equal("publicacion_no_encontrada");
+  });
+}

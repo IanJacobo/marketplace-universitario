@@ -1,0 +1,30 @@
+meta {
+  name: 04 Registro con correo no institucional (400)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "ana.martinez@gmail.com",
+    "contrasena": "Segura1234"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+tests {
+  test("indica el campo correo", function() {
+    expect(res.body.error.codigo).to.equal("datos_invalidos");
+    expect(res.body.error.detalles[0].campo).to.equal("correo");
+    expect(res.body.error.detalles[0].problema).to.be.a("string");
+  });
+}

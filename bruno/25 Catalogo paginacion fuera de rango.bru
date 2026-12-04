@@ -1,0 +1,26 @@
+meta {
+  name: 25 Catálogo con paginación fuera de rango (200)
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{baseUrl}}/api/publicaciones?pagina=abc&limite=500
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("usa pagina 1 y ajusta limite a 50", function() {
+    expect(res.body.pagina).to.equal(1);
+    expect(res.body.limite).to.equal(50);
+  });
+}

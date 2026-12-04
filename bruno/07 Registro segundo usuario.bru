@@ -1,0 +1,26 @@
+meta {
+  name: 07 Registro del segundo usuario (201)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "{{email2}}",
+    "contrasena": "Segura1234"
+  }
+}
+
+script:pre-request {
+  bru.setVar("email2", "luis" + Date.now() + "@" + bru.getEnvVar("dominio"));
+}
+
+assert {
+  res.status: eq 201
+}

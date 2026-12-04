@@ -1,0 +1,30 @@
+meta {
+  name: 12 Crear publicación sin sesión (401)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/publicaciones
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titulo": "Cálculo de Stewart, 8.ª edición",
+    "precio": 350,
+    "categoria_id": 1,
+    "fotos": ["stewart-1.jpg"]
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("código de error no_autenticado", function() {
+    expect(res.body.error.codigo).to.equal("no_autenticado");
+  });
+}

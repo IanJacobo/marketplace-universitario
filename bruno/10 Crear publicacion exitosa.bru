@@ -1,0 +1,41 @@
+meta {
+  name: 10 Crear publicación (201)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/publicaciones
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "titulo": "Cálculo de Stewart, 8.ª edición",
+    "descripcion": "Buen estado, con algunas notas a lápiz.",
+    "precio": 350,
+    "categoria_id": 1,
+    "fotos": ["stewart-1.jpg", "stewart-2.jpg"]
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("pubId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("queda activa", function() {
+    expect(res.body.estado).to.equal("activa");
+  });
+}

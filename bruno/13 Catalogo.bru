@@ -1,0 +1,26 @@
+meta {
+  name: 13 Catálogo (200)
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/publicaciones?orden=recientes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("incluye la publicación creada", function() {
+    expect(res.body.total).to.be.above(0);
+    expect(res.body.datos[0].estado).to.equal("activa");
+  });
+}

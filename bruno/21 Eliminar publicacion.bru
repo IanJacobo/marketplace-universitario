@@ -1,0 +1,19 @@
+meta {
+  name: 21 Eliminar publicación (204)
+  type: http
+  seq: 21
+}
+
+delete {
+  url: {{baseUrl}}/api/publicaciones/{{pubId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 204
+}

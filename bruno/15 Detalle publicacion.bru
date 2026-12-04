@@ -1,0 +1,26 @@
+meta {
+  name: 15 Detalle de una publicación (200)
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/api/publicaciones/{{pubId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("trae el vendedor y la categoría", function() {
+    expect(res.body.vendedor.correo).to.be.a("string");
+    expect(res.body.categoria.slug).to.equal("libros-y-apuntes");
+  });
+}
